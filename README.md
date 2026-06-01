@@ -1,162 +1,191 @@
-# FPOO Kotlin - Ejercicios de Programacion Orientada a Objetos
+# Fundamentos de Programación Orientada a Objetos en Kotlin
 
-Ejercicios practicos de POO en Kotlin para la materia Fundamentos de Programacion Orientada a Objetos.
+## Ejecución de los programas
 
-## Como ejecutar
+Desde consola:
 
 ```bash
-kotlin Ejercicio01_Libro.kt
-kotlin Ejercicio02_ProductoInventario.kt
-kotlin Ejercicio03_Vehiculo.kt
-kotlin Ejercicio04_MetodoPago.kt
-kotlin Ejercicio05_Biblioteca.kt
+kotlin LibroApp.kt
+kotlin InventarioApp.kt
+kotlin VehiculosApp.kt
+kotlin PagosApp.kt
+kotlin BibliotecaApp.kt
 ```
 
-O desde IntelliJ IDEA: abrir el archivo y ejecutar `main()`.
+También es posible ejecutarlos desde IntelliJ IDEA utilizando la función principal `main()` de cada archivo.
 
 ---
 
-## Ejercicio 1 — Clase Libro
+# Actividad 1: Gestión de Libros
 
-Crear una clase **Libro** con:
+Diseñar una clase denominada **Libro** que almacene la siguiente información:
 
-- Titulo
-- Autor
-- Anio de publicacion
-- Numero de paginas
+* Nombre del libro
+* Autor
+* Año de publicación
+* Cantidad de páginas
 
-Debe incluir metodos para:
+La clase deberá proporcionar funcionalidades para:
 
-- Mostrar la informacion del libro
-- Indicar si el libro es antiguo o reciente
+* Visualizar todos los datos del libro
+* Determinar si pertenece a una publicación antigua o moderna
 
-**Condicion:** Un libro es antiguo si fue publicado antes del anio 2000.
+### Regla de validación
 
-### Evidencias requeridas
+Se considerará una publicación antigua cuando su año de edición sea anterior al 2000.
 
-- Codigo fuente en Kotlin
-- Captura de ejecucion
-- Explicacion breve de la clase y los objetos creados
-- Enlace al repositorio Git publico
+### Entregables
 
----
-
-## Ejercicio 2 — Encapsulamiento con ProductoInventario
-
-Crear una clase **ProductoInventario** con:
-
-- Codigo
-- Nombre
-- Precio **privado**
-- Stock **privado**
-
-Debe incluir metodos para:
-
-- Consultar precio y stock
-- Aumentar stock
-- Disminuir stock
-- Cambiar precio
-
-**Condiciones:**
-
-- El precio no puede ser negativo
-- El stock no puede quedar por debajo de cero
-
-### Evidencias requeridas
-
-- Codigo fuente completo
-- Capturas mostrando actualizacion de precio y stock
-- Explicacion de como se aplico el encapsulamiento
-- Enlace al repositorio Git publico
+* Archivo fuente desarrollado en Kotlin
+* Evidencia de ejecución del programa
+* Descripción de la solución implementada
+* URL del repositorio Git utilizado para el proyecto
 
 ---
 
-## Ejercicio 3 — Herencia con vehiculos
+# Actividad 2: Control de Inventario
 
-Crear una clase base **Vehiculo** con:
+Implementar una clase llamada **ProductoInventario** para representar productos almacenados.
 
-- Marca
-- Modelo
-- Anio
+### Atributos
 
-**Metodo:** `mostrarDatos()`
+* Código del producto
+* Nombre
+* Precio (protegido mediante encapsulamiento)
+* Existencias disponibles (protegidas mediante encapsulamiento)
 
-Crear las clases hijas:
+### Funcionalidades requeridas
 
-- **Auto** — atributo propio: numero de puertas
-- **Motocicleta** — atributo propio: cilindrada
+* Consultar precio
+* Consultar stock
+* Incrementar existencias
+* Reducir existencias
+* Actualizar precio
 
-Cada clase hija debe sobrescribir el metodo `mostrarDatos()`.
+### Restricciones
 
-### Evidencias requeridas
+* No se aceptan precios negativos
+* No se puede reducir el stock por debajo de cero
 
-- Codigo fuente
-- Captura de ejecucion mostrando objetos de cada tipo
-- Explicacion breve sobre el uso de herencia
-- Repositorio Git publico actualizado
+### Entregables
 
----
-
-## Ejercicio 4 — Polimorfismo con metodos de pago
-
-Crear una interfaz **MetodoPago** con el metodo:
-
-- `procesarPago(monto: Double)`
-
-Implementar al menos tres metodos de pago:
-
-- **PagoEfectivo**
-- **PagoTarjeta**
-- **PagoTransferencia**
-
-Cada clase debe procesar el pago de forma diferente y mostrar un mensaje propio.
-El programa debe recorrer una lista de metodos de pago y ejecutar el pago correspondiente.
-
-### Evidencias requeridas
-
-- Codigo fuente en Kotlin
-- Captura de resultados
-- Explicacion de como se aplico el polimorfismo
-- Enlace al repositorio Git publico
+* Código completo del ejercicio
+* Capturas demostrando cambios en inventario y precio
+* Explicación de la aplicación del encapsulamiento
+* Enlace al repositorio Git
 
 ---
 
-## Ejercicio 5 — Mini sistema de biblioteca
+# Actividad 3: Jerarquía de Vehículos
 
-Desarrollar un sistema orientado a objetos para gestionar prestamos de libros.
+Crear una clase principal denominada **Vehiculo**.
 
-El sistema debe permitir:
+### Datos generales
 
-- Registrar libros
-- Listar libros disponibles
-- Prestar un libro
-- Devolver un libro
-- Buscar libro por titulo
+* Marca
+* Modelo
+* Año de fabricación
 
-Cada libro debe tener:
+### Método principal
 
-- ID
-- Titulo
-- Autor
-- Estado: disponible o prestado
+* `mostrarDatos()`
 
-**Requisitos:**
+A partir de ella desarrollar:
 
-- Usar clases y objetos
-- Aplicar encapsulamiento
-- Utilizar listas o colecciones
-- Validar que no se preste un libro ya prestado
-- Validar que solo se devuelvan libros prestados
+### Clase Auto
 
-### Evidencias requeridas
+Atributo adicional:
 
-- Codigo fuente en Kotlin
-- Captura de ejecucion
-- Explicacion del funcionamiento del sistema
-- Enlace al repositorio Git publico
+* Cantidad de puertas
+
+### Clase Motocicleta
+
+Atributo adicional:
+
+* Cilindraje
+
+Cada clase derivada deberá redefinir el comportamiento del método `mostrarDatos()`.
+
+### Entregables
+
+* Implementación en Kotlin
+* Evidencia de ejecución
+* Explicación del concepto de herencia utilizado
+* Repositorio actualizado
 
 ---
 
-## Repositorio
+# Actividad 4: Sistema de Cobros
 
-[URL del repositorio Git publico]
+Definir una interfaz llamada **MetodoPago**.
+
+### Operación requerida
+
+```kotlin
+procesarPago(monto: Double)
+```
+
+Implementar al menos tres alternativas de pago:
+
+* Efectivo
+* Tarjeta bancaria
+* Transferencia electrónica
+
+Cada método debe mostrar un comportamiento diferente durante el procesamiento del cobro.
+
+Posteriormente recorrer una colección de métodos de pago y ejecutar la operación correspondiente.
+
+### Entregables
+
+* Código fuente
+* Resultados obtenidos en ejecución
+* Explicación del uso de polimorfismo
+* Dirección del repositorio Git
+
+---
+
+# Actividad 5: Administración de Biblioteca
+
+Desarrollar una aplicación sencilla para administrar préstamos de libros.
+
+### Funciones mínimas
+
+* Agregar libros al catálogo
+* Consultar libros disponibles
+* Registrar préstamos
+* Registrar devoluciones
+* Buscar ejemplares por nombre
+
+### Información de cada libro
+
+* Identificador único
+* Título
+* Autor
+* Estado del préstamo
+
+### Consideraciones técnicas
+
+* Uso obligatorio de clases y objetos
+* Aplicación de encapsulamiento
+* Manejo de listas o colecciones
+* Control para evitar préstamos duplicados
+* Validación de devoluciones inválidas
+
+### Entregables
+
+* Implementación completa en Kotlin
+* Capturas de funcionamiento
+* Explicación general del sistema
+* Repositorio Git actualizado
+
+---
+
+# Entrega Final
+
+La entrega deberá incluir:
+
+1. Código fuente de todas las actividades.
+2. Evidencias de ejecución.
+3. Explicaciones breves de cada solución.
+4. Enlace al repositorio Git público donde se encuentren almacenados los ejercicios.
+# Ejercicios_kt_POo
